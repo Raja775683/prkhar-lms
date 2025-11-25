@@ -1,4 +1,4 @@
-# CampusConnect
+# MasterMind LMS
 
 A comprehensive campus management system built with React, Node.js, and MongoDB.
 
@@ -54,8 +54,8 @@ A comprehensive campus management system built with React, Node.js, and MongoDB.
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/CampusConnect.git
-   cd CampusConnect
+   git clone https://github.com/yourusername/MasterMind-LMS.git
+   cd MasterMind-LMS
    ```
 
 2. **Install dependencies**
@@ -73,7 +73,7 @@ A comprehensive campus management system built with React, Node.js, and MongoDB.
    ```bash
    # Backend (.env)
    PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/campusconnect
+   MONGODB_URI=mongodb://localhost:27017/mastermind_lms
    JWT_SECRET=your_jwt_secret
    NODE_ENV=development
 
@@ -246,7 +246,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-For support, email support@campusconnect.com or create an issue in the repository.
+For support, email support@mastermindlms.com or create an issue in the repository.
 
 ## Screenshots
 

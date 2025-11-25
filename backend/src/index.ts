@@ -43,7 +43,7 @@ const connectToDatabase = async () => {
 
   try {
     memoryServer = await MongoMemoryServer.create();
-    const fallbackUri = memoryServer.getUri('campusconnect');
+    const fallbackUri = memoryServer.getUri('mastermind_lms');
     await mongoose.connect(fallbackUri);
     logger.warn('Using in-memory MongoDB instance for development.');
   } catch (error) {

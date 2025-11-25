@@ -1,7 +1,7 @@
 {
-  "name": "campus-connect-backend",
+  "name": "mastermind-lms-backend",
   "version": "1.0.0",
-  "description": "Backend for CampusConnect application",
+  "description": "Backend for MasterMind LMS application",
   "main": "src/index.ts",
   "scripts": {
     "start": "node dist/index.js",

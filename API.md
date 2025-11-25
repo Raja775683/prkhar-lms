@@ -1,4 +1,4 @@
-# CampusConnect API Documentation
+# MasterMind LMS API Documentation
 
 ## Base URL
 ```
