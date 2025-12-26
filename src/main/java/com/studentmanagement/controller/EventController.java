@@ -4,7 +4,6 @@ import com.studentmanagement.dto.EventDTO;
 import com.studentmanagement.model.Event;
 import com.studentmanagement.service.EventService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -17,19 +16,21 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/events")
-@RequiredArgsConstructor
+// @RequiredArgsConstructor - replaced with manual constructor
 public class EventController {
 
     private final EventService eventService;
+    
+    public EventController(EventService eventService) {
+        this.eventService = eventService;
+    }
 
     @GetMapping("/upcoming")
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<EventDTO>> getUpcomingEvents() {
         return ResponseEntity.ok(eventService.getUpcomingEvents());
     }
 
     @GetMapping("/date-range")
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<EventDTO>> getEventsByDateRange(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate) {
@@ -37,7 +38,6 @@ public class EventController {
     }
 
     @GetMapping("/type/{type}")
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<EventDTO>> getEventsByType(
             @PathVariable String type,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
@@ -96,7 +96,6 @@ public class EventController {
     }
 
     @GetMapping("/search")
-    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<List<EventDTO>> searchEvents(@RequestParam String searchTerm) {
         return ResponseEntity.ok(eventService.searchEvents(searchTerm));
     }

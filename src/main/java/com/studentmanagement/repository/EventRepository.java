@@ -28,4 +28,7 @@ public interface EventRepository extends JpaRepository<Event, Long> {
 
     @Query("SELECT e FROM Event e WHERE e.title LIKE %?1% OR e.description LIKE %?1%")
     List<Event> searchEvents(String searchTerm);
+
+    @Query("SELECT e FROM Event e WHERE e.startTime > ?1 ORDER BY e.startTime ASC")
+    List<Event> findByStartTimeAfter(LocalDateTime startTime);
 } 

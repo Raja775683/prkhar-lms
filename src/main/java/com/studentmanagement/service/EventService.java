@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
+// @RequiredArgsConstructor - replaced with manual constructor
 @Transactional(readOnly = true)
 public class EventService {
 
@@ -25,6 +25,11 @@ public class EventService {
     private final UserRepository userRepository;
     private static final DateTimeFormatter DATE_TIME_FORMATTER = 
         DateTimeFormatter.ofPattern("MMM dd, yyyy h:mm a");
+    
+    public EventService(EventRepository eventRepository, UserRepository userRepository) {
+        this.eventRepository = eventRepository;
+        this.userRepository = userRepository;
+    }
 
     public List<EventDTO> getUpcomingEvents() {
         LocalDateTime now = LocalDateTime.now();
@@ -60,16 +65,15 @@ public class EventService {
         User creator = userRepository.findById(creatorId)
                 .orElseThrow(() -> new EntityNotFoundException("User not found"));
 
-        Event event = Event.builder()
-                .title(eventDTO.getTitle())
-                .description(eventDTO.getDescription())
-                .startTime(LocalDateTime.parse(eventDTO.getStartTime(), DATE_TIME_FORMATTER))
-                .endTime(LocalDateTime.parse(eventDTO.getEndTime(), DATE_TIME_FORMATTER))
-                .location(eventDTO.getLocation())
-                .type(eventDTO.getType())
-                .attachmentUrl(eventDTO.getAttachmentUrl())
-                .createdBy(creator)
-                .build();
+        Event event = new Event();
+        event.setTitle(eventDTO.getTitle());
+        event.setDescription(eventDTO.getDescription());
+        event.setStartTime(LocalDateTime.parse(eventDTO.getStartTime(), DATE_TIME_FORMATTER));
+        event.setEndTime(LocalDateTime.parse(eventDTO.getEndTime(), DATE_TIME_FORMATTER));
+        event.setLocation(eventDTO.getLocation());
+        event.setType(eventDTO.getType());
+        event.setAttachmentUrl(eventDTO.getAttachmentUrl());
+        event.setCreatedBy(creator);
 
         Event savedEvent = eventRepository.save(event);
         return EventDTO.fromEntity(savedEvent);

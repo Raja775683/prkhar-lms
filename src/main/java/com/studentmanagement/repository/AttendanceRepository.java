@@ -33,4 +33,7 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
 
     @Query("SELECT a FROM Attendance a WHERE a.course.id = ?1")
     List<Attendance> findByCourseId(Long courseId);
+
+    @Query("SELECT a FROM Attendance a WHERE a.student.id = ?1 AND a.course.id = ?2")
+    List<Attendance> findByStudentIdAndCourseId(Long studentId, Long courseId);
 } 

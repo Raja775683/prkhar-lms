@@ -17,7 +17,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class AnalyticsService {
 
@@ -25,6 +24,14 @@ public class AnalyticsService {
     private final GradeRepository gradeRepository;
     private final CourseRepository courseRepository;
     private final UserRepository userRepository;
+    
+    public AnalyticsService(AttendanceRepository attendanceRepository, GradeRepository gradeRepository,
+                           CourseRepository courseRepository, UserRepository userRepository) {
+        this.attendanceRepository = attendanceRepository;
+        this.gradeRepository = gradeRepository;
+        this.courseRepository = courseRepository;
+        this.userRepository = userRepository;
+    }
 
     // Attendance Analytics
     public Map<String, Object> getStudentAttendanceAnalytics(Long studentId) {

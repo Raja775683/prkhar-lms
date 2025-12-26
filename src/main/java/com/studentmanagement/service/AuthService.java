@@ -12,6 +12,8 @@ import com.studentmanagement.security.JwtTokenProvider;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -35,14 +37,26 @@ import java.util.UUID;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class AuthService {
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
+    
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
     private final AuthenticationManager authenticationManager;
     private final JavaMailSender mailSender;
     private final TemplateEngine templateEngine;
+    
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                      JwtTokenProvider jwtTokenProvider, AuthenticationManager authenticationManager,
+                      JavaMailSender mailSender, TemplateEngine templateEngine) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtTokenProvider = jwtTokenProvider;
+        this.authenticationManager = authenticationManager;
+        this.mailSender = mailSender;
+        this.templateEngine = templateEngine;
+    }
 
     @Value("${app.domain:http://localhost:3000}")
     private String appDomain;
@@ -79,7 +93,9 @@ public class AuthService {
         sendVerificationEmail(user);
 
         // Return response without token since user needs to verify email
-        return new AuthResponse(null, "Please check your email to verify your account");
+        AuthResponse response = new AuthResponse(null);
+        response.setType("Please check your email to verify your account");
+        return response;
     }
 
     public AuthResponse login(LoginRequest request) {

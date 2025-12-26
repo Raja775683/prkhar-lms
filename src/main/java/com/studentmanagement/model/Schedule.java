@@ -38,4 +38,18 @@ public class Schedule extends BaseEntity {
 
     @Column(length = 1000)
     private String notes;
+    
+    // Manual getters/setters for Java 24 compatibility (Lombok not generating them)
+    public Course getCourse() { return course; }
+    public void setCourse(Course course) { this.course = course; }
+    public DayOfWeek getDayOfWeek() { return dayOfWeek; }
+    public void setDayOfWeek(DayOfWeek dayOfWeek) { this.dayOfWeek = dayOfWeek; }
+    public LocalTime getStartTime() { return startTime; }
+    public void setStartTime(LocalTime startTime) { this.startTime = startTime; }
+    public LocalTime getEndTime() { return endTime; }
+    public void setEndTime(LocalTime endTime) { this.endTime = endTime; }
+    public String getRoom() { return room; }
+    public void setRoom(String room) { this.room = room; }
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
 } 

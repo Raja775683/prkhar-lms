@@ -3,7 +3,6 @@ package com.studentmanagement.controller;
 import com.studentmanagement.dto.ScheduleDTO;
 import com.studentmanagement.service.ScheduleService;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -16,10 +15,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/schedules")
-@RequiredArgsConstructor
 public class ScheduleController {
 
     private final ScheduleService scheduleService;
+    
+    public ScheduleController(ScheduleService scheduleService) {
+        this.scheduleService = scheduleService;
+    }
 
     @GetMapping("/student/{studentId}/weekly")
     @PreAuthorize("hasAnyRole('STUDENT', 'TEACHER', 'ADMIN')")

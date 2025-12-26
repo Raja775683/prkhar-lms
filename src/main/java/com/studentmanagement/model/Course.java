@@ -53,4 +53,18 @@ public class Course extends BaseEntity {
 
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
     private Set<Grade> grades = new HashSet<>();
+    
+    // Manual getters/setters for Java 24 compatibility (Lombok not generating them)
+    public String getCourseCode() { return courseCode; }
+    public void setCourseCode(String courseCode) { this.courseCode = courseCode; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public Integer getCredits() { return credits; }
+    public void setCredits(Integer credits) { this.credits = credits; }
+    public User getTeacher() { return teacher; }
+    public void setTeacher(User teacher) { this.teacher = teacher; }
+    public Set<StudentProfile> getEnrolledStudents() { return enrolledStudents; }
+    public void setEnrolledStudents(Set<StudentProfile> enrolledStudents) { this.enrolledStudents = enrolledStudents; }
 } 

@@ -1,7 +1,6 @@
 package com.studentmanagement.controller;
 
 import com.studentmanagement.service.AnalyticsService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -10,10 +9,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/analytics")
-@RequiredArgsConstructor
 public class AnalyticsController {
 
     private final AnalyticsService analyticsService;
+    
+    public AnalyticsController(AnalyticsService analyticsService) {
+        this.analyticsService = analyticsService;
+    }
 
     @GetMapping("/student/{studentId}/attendance")
     @PreAuthorize("hasAnyRole('STUDENT', 'TEACHER', 'ADMIN')")

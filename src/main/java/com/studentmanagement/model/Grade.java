@@ -57,4 +57,22 @@ public class Grade extends BaseEntity {
         REVISED,
         APPEALED
     }
+    
+    // Manual getters/setters for Java 24 compatibility (Lombok not generating them)
+    public StudentProfile getStudent() { return student; }
+    public void setStudent(StudentProfile student) { this.student = student; }
+    public Course getCourse() { return course; }
+    public void setCourse(Course course) { this.course = course; }
+    public Assignment getAssignment() { return assignment; }
+    public void setAssignment(Assignment assignment) { this.assignment = assignment; }
+    public Double getScore() { return score; }
+    public void setScore(Double score) { this.score = score; }
+    public String getFeedback() { return feedback; }
+    public void setFeedback(String feedback) { this.feedback = feedback; }
+    public LocalDateTime getGradedAt() { return gradedAt; }
+    public void setGradedAt(LocalDateTime gradedAt) { this.gradedAt = gradedAt; }
+    public User getGradedBy() { return gradedBy; }
+    public void setGradedBy(User gradedBy) { this.gradedBy = gradedBy; }
+    public GradeStatus getStatus() { return status; }
+    public void setStatus(GradeStatus status) { this.status = status; }
 } 

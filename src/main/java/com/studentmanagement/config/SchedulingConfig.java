@@ -8,10 +8,13 @@ import org.springframework.scheduling.annotation.Scheduled;
 
 @Configuration
 @EnableScheduling
-@RequiredArgsConstructor
 public class SchedulingConfig {
 
     private final NotificationService notificationService;
+    
+    public SchedulingConfig(NotificationService notificationService) {
+        this.notificationService = notificationService;
+    }
 
     // Run every day at 8:00 AM
     @Scheduled(cron = "0 0 8 * * ?")

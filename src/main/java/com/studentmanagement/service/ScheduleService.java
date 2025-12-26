@@ -19,12 +19,17 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
+// @RequiredArgsConstructor - replaced with manual constructor
 @Transactional(readOnly = true)
 public class ScheduleService {
 
     private final ScheduleRepository scheduleRepository;
     private final CourseRepository courseRepository;
+    
+    public ScheduleService(ScheduleRepository scheduleRepository, CourseRepository courseRepository) {
+        this.scheduleRepository = scheduleRepository;
+        this.courseRepository = courseRepository;
+    }
 
     public List<ScheduleDTO> getWeeklySchedule(Long studentId) {
         List<Schedule> schedules = scheduleRepository.findByStudentIdAndDayOfWeek(studentId, DayOfWeek.MONDAY);
@@ -56,16 +61,15 @@ public class ScheduleService {
         Course course = courseRepository.findById(courseId)
                 .orElseThrow(() -> new EntityNotFoundException("Course not found"));
 
-        Schedule schedule = Schedule.builder()
-                .course(course)
-                .dayOfWeek(scheduleDTO.getDayOfWeek())
-                .startTime(LocalTime.parse(scheduleDTO.getStartTime(), 
-                        DateTimeFormatter.ofPattern("h:mm a")))
-                .endTime(LocalTime.parse(scheduleDTO.getEndTime(), 
-                        DateTimeFormatter.ofPattern("h:mm a")))
-                .room(scheduleDTO.getRoom())
-                .notes(scheduleDTO.getNotes())
-                .build();
+        Schedule schedule = new Schedule();
+        schedule.setCourse(course);
+        schedule.setDayOfWeek(scheduleDTO.getDayOfWeek());
+        schedule.setStartTime(LocalTime.parse(scheduleDTO.getStartTime(), 
+                        DateTimeFormatter.ofPattern("h:mm a")));
+        schedule.setEndTime(LocalTime.parse(scheduleDTO.getEndTime(), 
+                        DateTimeFormatter.ofPattern("h:mm a")));
+        schedule.setRoom(scheduleDTO.getRoom());
+        schedule.setNotes(scheduleDTO.getNotes());
 
         Schedule savedSchedule = scheduleRepository.save(schedule);
         return ScheduleDTO.fromEntity(savedSchedule);

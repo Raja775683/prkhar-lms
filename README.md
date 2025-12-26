@@ -1,6 +1,6 @@
-# MasterMind LMS
+# Campus Connect (MasterMind LMS)
 
-A comprehensive campus management system built with React, Node.js, and MongoDB.
+A comprehensive campus management system built with React and Java Spring Boot.
 
 ## Features
 
@@ -37,17 +37,20 @@ A comprehensive campus management system built with React, Node.js, and MongoDB.
 - React Router
 
 ### Backend
-- Node.js
-- Express
-- MongoDB
-- Mongoose
+- Java 17
+- Spring Boot 3.2.3
+- Spring Data JPA
+- MySQL
+- Spring Security
 - JWT Authentication
-- Socket.IO
+- Spring Mail (Email notifications)
 
 ## Prerequisites
 
-- Node.js (v16 or higher)
-- MongoDB (v4.4 or higher)
+- Node.js (v16 or higher) - for frontend
+- Java 17 or higher - for backend
+- MySQL 8.0 or higher - for database
+- Maven 3.6+ - for building Java backend
 - Git
 
 ## Setup Instructions
@@ -60,35 +63,49 @@ A comprehensive campus management system built with React, Node.js, and MongoDB.
 
 2. **Install dependencies**
    ```bash
-   # Install backend dependencies
-   cd backend
-   npm install
-
    # Install frontend dependencies
-   cd ../frontend
+   cd frontend
    npm install
+
+   # Backend dependencies are managed by Maven (automatically downloaded)
    ```
 
-3. **Environment Setup**
+3. **Database Setup**
    ```bash
-   # Backend (.env)
-   PORT=5000
-   MONGODB_URI=mongodb://localhost:27017/mastermind_lms
-   JWT_SECRET=your_jwt_secret
-   NODE_ENV=development
-
-   # Frontend (.env)
-   REACT_APP_API_URL=http://localhost:5000/api
-   REACT_APP_SOCKET_URL=http://localhost:5000
+   # Create MySQL database
+   mysql -u root -p
+   CREATE DATABASE student_management;
    ```
 
-4. **Start the development servers**
-   ```bash
-   # Start backend server
-   cd backend
-   npm run dev
+4. **Backend Configuration**
+   
+   Update `src/main/resources/application.properties`:
+   ```properties
+   # Database Configuration
+   spring.datasource.url=jdbc:mysql://localhost:3306/student_management
+   spring.datasource.username=your_username
+   spring.datasource.password=your_password
+   
+   # JWT Configuration
+   jwt.secret=your_jwt_secret_key
+   jwt.expiration=86400000
+   ```
 
-   # Start frontend server
+5. **Frontend Configuration**
+   
+   Create `frontend/.env`:
+   ```bash
+   REACT_APP_API_URL=http://localhost:8080/api
+   ```
+
+6. **Start the development servers**
+   ```bash
+   # Start Java backend (from project root)
+   mvn spring-boot:run
+   # OR
+   ./mvnw spring-boot:run
+   
+   # Start frontend (in another terminal)
    cd frontend
    npm start
    ```

@@ -8,11 +8,13 @@ import org.springframework.boot.context.event.ApplicationStartedEvent;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.boot.context.event.ApplicationStartingEvent;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-@Slf4j
 @SpringBootApplication
 public class StudentManagementApplication {
+    
+    private static final Logger log = LoggerFactory.getLogger(StudentManagementApplication.class);
 
     public static void main(String[] args) {
         log.info("Starting Student Management Application...");
